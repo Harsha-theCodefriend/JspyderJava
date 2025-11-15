@@ -1,0 +1,7 @@
+public class  Audi extends Car
+{
+	@Override
+		void spped(){
+			System.out.println("Audis top speed is 180kmph");
+		}
+}

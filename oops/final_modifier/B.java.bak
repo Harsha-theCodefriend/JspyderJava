@@ -1,0 +1,16 @@
+class B 
+{
+	final  int i=1;
+	{
+		System.out.println(i);
+	}
+	public static void main(String[] args) 
+	{
+		B b1=new B();
+		
+		System.out.println(b1.i);
+		final int i;
+		i=10;
+		System.out.println(i+b1.i); //10
+	}
+}

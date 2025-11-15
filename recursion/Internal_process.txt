@@ -1,0 +1,35 @@
+In Java, recursion is managed internally using the call stack (also known as the JVM stack), 
+a specialized memory area that operates on a Last-In-First-Out (LIFO) principle. Each time a method 
+(including a recursive one) is called, the Java Virtual Machine (JVM) creates and pushes a new data structure 
+called a stack frame (or activation record) onto the top of the stack.
+
+
+Internal Mechanism
+
+Method Call (Descending Phase):--
+
+When a recursive method is invoked, a new stack frame is created for that specific call.
+This stack frame stores all the necessary information for the method's execution, including:
+-Local variables and parameters specific to that call. A new copy of local variables is created for each function call, 
+-ensuring they don't interfere with other instances of the same method in the stack.
+-The return address, which tells the program where to resume execution in the calling method once the current one finishes.
+-The operand stack and information about the current instruction (program counter).
+This process repeats with each subsequent recursive call, adding more frames to the stack, making the stack "deeper".
+
+
+Base Case Reached:
+The recursion continues to go deeper into the stack until it hits the base case—a predefined condition that 
+does not involve a recursive call. This is the termination condition that stops the infinite calling of the function.
+
+
+Returning and Unwinding (Ascending Phase):
+Once the base case is reached, the function returns a value to its immediate caller (the frame directly below it on the stack).
+The completed stack frame is then popped off the stack, and its memory is de-allocated.
+Control returns to the previous frame, which uses the returned value to complete its own computation and then returns its result to its caller, and so on.
+This process, known as "unwinding the stack," continues in reverse order (LIFO) until the original method call (e.g., in main()) 
+is completed and the final result is obtained. 
+
+Key Considerations
+Memory Usage: Recursion uses more memory compared to iteration because each call's stack frame remains in memory until the base case is reached.
+StackOverflowError: If the base case is not defined correctly or is never reached, the function 
+will continue to add frames indefinitely, eventually exhausting the limited stack memory and causing a StackOverflowError. 

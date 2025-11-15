@@ -1,0 +1,4 @@
+abstract class vegetable 
+{
+	abstract void dish();
+}

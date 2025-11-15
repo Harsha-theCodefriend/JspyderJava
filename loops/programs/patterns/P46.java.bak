@@ -1,0 +1,23 @@
+import java.util.Scanner;
+class P46 
+{
+	public static void main(String[] args) 
+	{
+		System.out.println("Enter Size for pattern:");
+		int n=new Scanner(System.in).nextInt();
+		for (int i=n;i>=1 ;i-- )
+		{
+			for (int j=n-i;j>=1 ;j-- )
+			{
+				System.out.print("kjj");
+				System.out.print(" ");
+			}
+			
+			for (int j=1;j<=i ;j++ )
+			{
+				System.out.print("*");
+			}
+			System.out.println();
+		}
+	}
+}

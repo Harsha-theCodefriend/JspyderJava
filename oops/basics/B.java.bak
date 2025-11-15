@@ -1,0 +1,13 @@
+class B 
+{
+	int i;
+	static void m1()
+	{
+		System.out.println(i); //(compile time error)non-static variable i cannot be referenced from a static context
+	}
+	void m2()
+	{
+		System.out.println(i);
+	}
+	
+}

@@ -1,0 +1,7 @@
+class Carrot 
+{
+	@Override
+	void dish(){
+		System.out.println("Carrot Halwa");
+	}
+}
